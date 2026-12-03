@@ -1,0 +1,30 @@
+{
+  "character": "heroine",
+  "status": "draft",
+  "reference": "assets/refs/ref01_heroine_page1.png",
+  "reference_size": [1337, 1920],
+  "panel": {"x": 130, "y": 720, "w": 550, "h": 840, "precision": 10},
+  "units": "px",
+  "boxes": {
+    "head": {"x": 128, "y": 740, "w": 437, "h": 601, "precision": 10},
+    "face": {"x": 236, "y": 1038, "w": 264, "h": 303, "precision": 3},
+    "eye_l": {"x": 243, "y": 1102, "w": 103, "h": 52, "precision": 2},
+    "eye_r": {"x": 397, "y": 1068, "w": 95, "h": 58, "precision": 2},
+    "mouth": {"x": 386, "y": 1245, "w": 46, "h": 19, "precision": 2}
+  },
+  "points": {
+    "iris_l": {"x": 313, "y": 1129},
+    "iris_r": {"x": 461, "y": 1103},
+    "nose": {"x": 360, "y": 1186},
+    "mouth_center": {"x": 409, "y": 1254},
+    "chin": {"x": 400, "y": 1341},
+    "hairpin_center": {"x": 575, "y": 1050}
+  },
+  "derived": {
+    "eye_line_deg": -10.0,
+    "interocular_px": 150.3,
+    "eye_mid_to_mouth_px": 139.7,
+    "mouth_to_chin_px": 87.5,
+    "iris_diameter_px": 45
+  }
+}
