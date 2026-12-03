@@ -39,6 +39,8 @@
 
 - Аккаунт подключён: `trappedg1-hub`, команда `team_cZY1Fk7Y66kaVzXepbiQyaOn`,
   флаг `limited: true`.
-- `list_projects` и `list_deployments` не работают через коннектор: параметр
-  `limit` приходит строкой и отклоняется схемой. Есть ли в аккаунте проект с
-  продуктом — **не проверено**.
+- `list_projects` работает: `limit` передаётся числом (50), а не строкой —
+  раньше падал именно на типе.
+- Проекты: `twitch-clicker` (vite, GitHub `Twitch-clicker-`, продакшен
+  `twitch-clicker.vercel.app`, READY) и `idle` (приватный репозиторий `Idle`,
+  последний деплой в ERROR). Подробности — `docs/PRODUCT.md`.
