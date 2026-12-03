@@ -45,3 +45,10 @@
 - Проекты: `twitch-clicker` (vite, GitHub `Twitch-clicker-`, продакшен
   `twitch-clicker.vercel.app`, READY) и `idle` (приватный репозиторий `Idle`,
   последний деплой в ERROR). Подробности — `docs/PRODUCT.md`.
+
+Окружение восстанавливается после пересоздания песочницы:
+`python3 -m venv .venv && .venv/bin/pip install pillow numpy`
+(Pillow 13.0.0, numpy 2.4.6; Python 3.11.2).
+После восстановления песочницы проверять `git log` до коммита: снапшот
+может вернуть `.git` к раннему состоянию при живом рабочем дереве —
+ветка разойдётся с remote (лечится `git reset --mixed origin/<ветка>`).
