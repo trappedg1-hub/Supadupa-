@@ -1,0 +1,58 @@
+{
+  "character": "asa",
+  "status": "draft",
+  "units": "px",
+  "frames": {
+    "ref01_face_panel": {
+      "reference": "assets/refs/asa_ref01_face_panel.jpg",
+      "reference_size": [1337, 1152],
+      "pose": "3/4 к левому краю кадра, глаза открыты, очки",
+      "boxes": {
+        "head": {"x": 128, "y": 333, "w": 437, "h": 601, "precision": 10},
+        "face": {"x": 236, "y": 631, "w": 264, "h": 303, "precision": 3},
+        "eye_l": {"x": 243, "y": 695, "w": 103, "h": 52, "precision": 2},
+        "eye_r": {"x": 397, "y": 661, "w": 95, "h": 58, "precision": 2},
+        "mouth": {"x": 386, "y": 838, "w": 46, "h": 19, "precision": 2}
+      },
+      "points": {
+        "iris_l": {"x": 313, "y": 722},
+        "iris_r": {"x": 461, "y": 696},
+        "nose": {"x": 360, "y": 779},
+        "mouth_center": {"x": 409, "y": 847},
+        "chin": {"x": 400, "y": 934},
+        "hairpin_center": {"x": 575, "y": 643}
+      },
+      "derived": {
+        "eye_line_deg": -10.0,
+        "interocular_px": 150.3,
+        "eye_mid_to_mouth_px": 139.7,
+        "mouth_to_chin_px": 87.5,
+        "iris_diameter_px": 45
+      }
+    },
+    "ref02_coffee": {
+      "reference": "assets/refs/asa_ref02_coffee.jpg",
+      "reference_size": [1337, 1089],
+      "pose": "3/4, голова наклонена вперёд, глаза закрыты",
+      "boxes": {
+        "face": {"x": 843, "y": 196, "w": 162, "h": 154, "precision": 3},
+        "eye_l": {"x": 854, "y": 234, "w": 54, "h": 22, "precision": 2},
+        "eye_r": {"x": 941, "y": 240, "w": 52, "h": 16, "precision": 2},
+        "mouth": {"x": 895, "y": 307, "w": 53, "h": 22, "precision": 2}
+      },
+      "points": {
+        "eye_l_center": {"x": 881, "y": 245},
+        "eye_r_center": {"x": 966, "y": 249},
+        "nose": {"x": 929, "y": 276},
+        "mouth_center": {"x": 921, "y": 318},
+        "chin": {"x": 908, "y": 349}
+      },
+      "derived": {
+        "eye_line_deg": 2.7,
+        "interocular_px": 85.1,
+        "eye_mid_to_mouth_px": 71.1,
+        "mouth_to_chin_px": 33.6
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@
     measure.py assets/refs/ref01.png --crop 120 560 560 700 --zoom 2
     measure.py assets/refs/ref01.png --crop 120 560 560 700 --zoom 2 \
         --boxes work/boxes.json
+    measure.py assets/refs/ref01.png --boxes assets/canon/asa_boxes.json \
+        --frame ref01_face_panel
 """
 import argparse
 import json
@@ -20,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 MAJOR = (255, 0, 0, 170)
 MINOR = (0, 110, 255, 80)
 BOX = (0, 170, 60, 255)
+POINT = (255, 0, 255, 255)
 
 
 def parse():
@@ -29,7 +32,8 @@ def parse():
     ap.add_argument("--zoom", type=int, default=1)
     ap.add_argument("--major", type=int, default=50, help="шаг подписанных линий, px")
     ap.add_argument("--minor", type=int, default=10, help="шаг тонких линий, px")
-    ap.add_argument("--boxes", help='JSON: [{"name": ..., "x": .., "y": .., "w": .., "h": ..}]')
+    ap.add_argument("--boxes", help='JSON: [{"name": ..., "x": .., "y": .., "w": .., "h": ..}] или канон с "boxes"')
+    ap.add_argument("--frame", help="имя кадра в каноне, если --boxes указывает на файл с frames")
     ap.add_argument("--out")
     return ap.parse_args()
 
@@ -73,15 +77,34 @@ def main():
         if major:
             label(str(y), 2, py + 2)
 
-    boxes = json.loads(Path(a.boxes).read_text()) if a.boxes else []
+    boxes = []
+    points = {}
+    if a.boxes:
+        data = json.loads(Path(a.boxes).read_text())
+        if isinstance(data, dict) and "frames" in data:
+            if not a.frame or a.frame not in data["frames"]:
+                sys.exit(f"укажите --frame из {sorted(data['frames'])}")
+            data = data["frames"][a.frame]
+        if isinstance(data, dict) and isinstance(data.get("boxes"), dict):
+            boxes = [{"name": k, **v} for k, v in data["boxes"].items()]
+            points = data.get("points", {})
+        else:
+            boxes = data
+            points = {}
     for b in boxes:
         bx, by, bw, bh = b["x"], b["y"], b["w"], b["h"]
         if not (x0 <= bx and by >= y0 and bx + bw <= x0 + w and by + bh <= y0 + h):
-            sys.exit(f"бокс {b['name']} не помещается в кроп {a.crop}")
+            print(f"предупреждение: бокс {b['name']} вне кропа, не нарисован")
+            continue
         p = [(bx - x0) * z, (by - y0) * z, (bx - x0 + bw) * z, (by - y0 + bh) * z]
         d.rectangle(p, outline=BOX, width=max(2, z))
         d.rectangle(d.textbbox((p[0], p[3] + 2), b["name"], font=font), fill=(255, 255, 255, 215))
         d.text((p[0], p[3] + 2), b["name"], fill=BOX, font=font)
+    for name, pt in (points or {}).items():
+        px, py = (pt["x"] - x0) * z, (pt["y"] - y0) * z
+        r = max(3, 2 * z)
+        d.line([(px - r, py), (px + r, py)], fill=POINT, width=max(1, z // 2 + 1))
+        d.line([(px, py - r), (px, py + r)], fill=POINT, width=max(1, z // 2 + 1))
 
     out = Path(a.out) if a.out else Path("work/measure") / (
         f"{Path(a.image).stem}_{x0}_{y0}_{w}_{h}_z{z}.png"
@@ -95,6 +118,8 @@ def main():
     for b in boxes:
         cx, cy = b["x"] + b["w"] / 2, b["y"] + b["h"] / 2
         print(f"box {b['name']}: x={b['x']} y={b['y']} w={b['w']} h={b['h']} center=({cx:.1f}, {cy:.1f})")
+    for name, pt in (points or {}).items():
+        print(f"point {name}: x={pt['x']} y={pt['y']}")
 
 
 if __name__ == "__main__":
